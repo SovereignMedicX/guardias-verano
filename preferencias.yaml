@@ -1,0 +1,401 @@
+# preferencias.yaml — generado por src/parse_preferencias.py
+cupo_duro: 5
+
+preferencias:
+  - persona: "CARLOS DOCAMPO"
+    lista:
+      - { fecha: "2026-08-03", signo: "-" }
+  - persona: "JOSE DANIEL ROMERO"
+    lista:
+      - { fecha: "2026-08-16", signo: "-" }
+      - { fecha: "2026-08-17", signo: "-" }
+      - { fecha: "2026-08-18", signo: "-" }
+      - { fecha: "2026-08-19", signo: "-" }
+      - { fecha: "2026-08-20", signo: "-" }
+      - { fecha: "2026-08-21", signo: "-" }
+      - { fecha: "2026-08-22", signo: "-" }
+      - { fecha: "2026-08-23", signo: "-" }
+  - persona: "A2"
+    lista:
+      - { fecha: "2026-09-04", signo: "-" }
+      - { fecha: "2026-09-05", signo: "-" }
+      - { fecha: "2026-09-06", signo: "-" }
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-07-05", signo: "-" }
+      - { fecha: "2026-07-03", signo: "-" }
+      - { fecha: "2026-07-18", signo: "-" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-08-09", signo: "-" }
+      - { fecha: "2026-08-10", signo: "-" }
+  - persona: "RAQUEL SANCHIS"
+    lista:
+      - { fecha: "2026-07-17", signo: "-" }
+      - { fecha: "2026-07-18", signo: "-" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-09-11", signo: "-" }
+      - { fecha: "2026-09-12", signo: "-" }
+      - { fecha: "2026-09-13", signo: "-" }
+      - { fecha: "2026-09-05", signo: "-" }
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-08-25", signo: "+" }
+  - persona: "LAURA BRUNO"
+    lista:
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-07-31", signo: "-" }
+      - { fecha: "2026-09-04", signo: "-" }
+      - { fecha: "2026-09-05", signo: "-" }
+      - { fecha: "2026-09-06", signo: "-" }
+      - { fecha: "2026-07-10", signo: "-" }
+  - persona: "JULIA DIAZ"
+    lista:
+      - { fecha: "2026-07-05", signo: "+" }
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-09-12", signo: "-" }
+      - { fecha: "2026-09-13", signo: "-" }
+      - { fecha: "2026-08-16", signo: "-" }
+      - { fecha: "2026-08-15", signo: "-" }
+      - { fecha: "2026-09-26", signo: "-" }
+      - { fecha: "2026-09-27", signo: "-" }
+      - { fecha: "2026-08-14", signo: "-" }
+  - persona: "CLARA CAMPILLO"
+    lista:
+      - { fecha: "2026-09-01", signo: "-" }
+      - { fecha: "2026-09-02", signo: "-" }
+      - { fecha: "2026-09-03", signo: "-" }
+      - { fecha: "2026-09-04", signo: "-" }
+      - { fecha: "2026-09-07", signo: "-" }
+      - { fecha: "2026-08-01", signo: "-" }
+      - { fecha: "2026-08-02", signo: "-" }
+      - { fecha: "2026-08-15", signo: "-" }
+      - { fecha: "2026-08-10", signo: "-" }
+      - { fecha: "2026-08-14", signo: "-" }
+  - persona: "ZAIRA MONZÓ"
+    lista:
+      - { fecha: "2026-07-14", signo: "+" }
+      - { fecha: "2026-07-26", signo: "+" }
+      - { fecha: "2026-07-29", signo: "+" }
+      - { fecha: "2026-07-23", signo: "+" }
+      - { fecha: "2026-09-13", signo: "+" }
+      - { fecha: "2026-09-16", signo: "+" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-09-07", signo: "-" }
+      - { fecha: "2026-07-18", signo: "-" }
+      - { fecha: "2026-09-29", signo: "-" }
+  - persona: "RUTH ROBLEDO"
+    lista:
+      - { fecha: "2026-07-06", signo: "-" }
+      - { fecha: "2026-07-07", signo: "-" }
+      - { fecha: "2026-07-13", signo: "-" }
+      - { fecha: "2026-07-20", signo: "-" }
+      - { fecha: "2026-07-21", signo: "-" }
+      - { fecha: "2026-07-27", signo: "-" }
+      - { fecha: "2026-07-28", signo: "-" }
+      - { fecha: "2026-07-31", signo: "-" }
+  - persona: "A1"
+    lista:
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-07-05", signo: "-" }
+      - { fecha: "2026-07-06", signo: "-" }
+      - { fecha: "2026-07-25", signo: "-" }
+      - { fecha: "2026-07-26", signo: "-" }
+      - { fecha: "2026-07-27", signo: "-" }
+      - { fecha: "2026-08-07", signo: "-" }
+      - { fecha: "2026-08-09", signo: "-" }
+      - { fecha: "2026-08-15", signo: "-" }
+  - persona: "ANTONIO GOMEZ CAMPINS"
+    lista:
+      - { fecha: "2026-08-15", signo: "+" }
+      - { fecha: "2026-08-07", signo: "+" }
+      - { fecha: "2026-08-09", signo: "+" }
+      - { fecha: "2026-09-01", signo: "+" }
+      - { fecha: "2026-09-10", signo: "+" }
+      - { fecha: "2026-09-15", signo: "+" }
+      - { fecha: "2026-09-08", signo: "+" }
+      - { fecha: "2026-08-27", signo: "+" }
+      - { fecha: "2026-08-18", signo: "+" }
+      - { fecha: "2026-09-21", signo: "+" }
+  - persona: "JOSE JULIAN BERRUGA"
+    lista:
+      - { fecha: "2026-07-23", signo: "+" }
+      - { fecha: "2026-07-25", signo: "-" }
+      - { fecha: "2026-07-26", signo: "-" }
+      - { fecha: "2026-09-06", signo: "+" }
+      - { fecha: "2026-09-09", signo: "+" }
+      - { fecha: "2026-09-12", signo: "-" }
+      - { fecha: "2026-09-13", signo: "-" }
+      - { fecha: "2026-08-28", signo: "-" }
+      - { fecha: "2026-08-29", signo: "-" }
+      - { fecha: "2026-08-30", signo: "-" }
+  - persona: "REBECA NOGUERO"
+    lista:
+      - { fecha: "2026-07-03", signo: "-" }
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-07-05", signo: "-" }
+      - { fecha: "2026-09-12", signo: "-" }
+      - { fecha: "2026-09-13", signo: "-" }
+      - { fecha: "2026-07-18", signo: "-" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-07-17", signo: "-" }
+  - persona: "EVA ALVAREZ"
+    lista:
+      - { fecha: "2026-07-09", signo: "-" }
+      - { fecha: "2026-08-09", signo: "+" }
+      - { fecha: "2026-09-20", signo: "+" }
+      - { fecha: "2026-09-26", signo: "-" }
+      - { fecha: "2026-09-27", signo: "-" }
+  - persona: "VERONICA PLANELLES"
+    lista:
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-07-18", signo: "-" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-07-31", signo: "-" }
+      - { fecha: "2026-07-13", signo: "-" }
+      - { fecha: "2026-07-16", signo: "-" }
+      - { fecha: "2026-07-15", signo: "+" }
+  - persona: "ALEJANDRO MADRID"
+    lista:
+      - { fecha: "2026-08-22", signo: "-" }
+      - { fecha: "2026-08-21", signo: "-" }
+      - { fecha: "2026-09-22", signo: "-" }
+      - { fecha: "2026-08-27", signo: "+" }
+      - { fecha: "2026-09-06", signo: "+" }
+      - { fecha: "2026-09-09", signo: "+" }
+      - { fecha: "2026-08-28", signo: "-" }
+      - { fecha: "2026-08-29", signo: "-" }
+      - { fecha: "2026-09-04", signo: "-" }
+      - { fecha: "2026-09-11", signo: "-" }
+  - persona: "PEDRO CANALES"
+    lista:
+      - { fecha: "2026-07-14", signo: "+" }
+      - { fecha: "2026-07-26", signo: "+" }
+      - { fecha: "2026-07-29", signo: "+" }
+      - { fecha: "2026-07-23", signo: "+" }
+      - { fecha: "2026-09-16", signo: "+" }
+      - { fecha: "2026-09-19", signo: "-" }
+      - { fecha: "2026-09-27", signo: "-" }
+      - { fecha: "2026-09-30", signo: "-" }
+      - { fecha: "2026-09-29", signo: "-" }
+  - persona: "DANIEL MARTINEZ"
+    lista:
+      - { fecha: "2026-07-03", signo: "-" }
+      - { fecha: "2026-07-05", signo: "+" }
+      - { fecha: "2026-07-25", signo: "+" }
+      - { fecha: "2026-08-15", signo: "-" }
+      - { fecha: "2026-08-22", signo: "+" }
+      - { fecha: "2026-08-29", signo: "-" }
+  - persona: "BEATRIZ CASTELL"
+    lista:
+      - { fecha: "2026-08-14", signo: "-" }
+      - { fecha: "2026-08-15", signo: "-" }
+      - { fecha: "2026-08-16", signo: "-" }
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-09-12", signo: "-" }
+      - { fecha: "2026-09-13", signo: "-" }
+      - { fecha: "2026-07-04", signo: "+" }
+  - persona: "MARIA FERNANDEZ"
+    lista:
+      - { fecha: "2026-08-13", signo: "+" }
+      - { fecha: "2026-08-14", signo: "-" }
+      - { fecha: "2026-08-15", signo: "-" }
+      - { fecha: "2026-09-20", signo: "-" }
+      - { fecha: "2026-09-19", signo: "-" }
+      - { fecha: "2026-09-18", signo: "-" }
+      - { fecha: "2026-07-17", signo: "-" }
+  - persona: "AMPARO BELLTALL"
+    lista:
+      - { fecha: "2026-09-04", signo: "-" }
+      - { fecha: "2026-09-05", signo: "-" }
+      - { fecha: "2026-09-06", signo: "-" }
+      - { fecha: "2026-09-11", signo: "-" }
+      - { fecha: "2026-09-12", signo: "-" }
+      - { fecha: "2026-09-13", signo: "-" }
+      - { fecha: "2026-08-28", signo: "+" }
+      - { fecha: "2026-08-30", signo: "+" }
+      - { fecha: "2026-09-02", signo: "+" }
+  - persona: "A3"
+    lista:
+      - { fecha: "2026-07-16", signo: "+" }
+      - { fecha: "2026-07-18", signo: "-" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-08-29", signo: "-" }
+      - { fecha: "2026-08-30", signo: "-" }
+      - { fecha: "2026-08-28", signo: "-" }
+      - { fecha: "2026-08-14", signo: "-" }
+      - { fecha: "2026-08-15", signo: "-" }
+      - { fecha: "2026-08-16", signo: "-" }
+      - { fecha: "2026-08-17", signo: "-" }
+  - persona: "ROCIO CEJUDO"
+    lista:
+      - { fecha: "2026-07-10", signo: "-" }
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-07-26", signo: "+" }
+      - { fecha: "2026-07-29", signo: "+" }
+      - { fecha: "2026-09-01", signo: "-" }
+      - { fecha: "2026-09-05", signo: "-" }
+      - { fecha: "2026-07-09", signo: "+" }
+      - { fecha: "2026-09-11", signo: "-" }
+      - { fecha: "2026-09-12", signo: "-" }
+  - persona: "VIRGINIA VILAR"
+    lista:
+      - { fecha: "2026-07-26", signo: "-" }
+      - { fecha: "2026-07-30", signo: "+" }
+      - { fecha: "2026-07-12", signo: "+" }
+      - { fecha: "2026-07-01", signo: "+" }
+      - { fecha: "2026-09-26", signo: "-" }
+      - { fecha: "2026-09-20", signo: "+" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-09-01", signo: "-" }
+  - persona: "CRISTINA CALVO"
+    lista:
+      - { fecha: "2026-08-22", signo: "-" }
+      - { fecha: "2026-08-23", signo: "-" }
+      - { fecha: "2026-09-14", signo: "-" }
+  - persona: "AITANA LLUCH"
+    lista:
+      - { fecha: "2026-07-16", signo: "+" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-08-16", signo: "-" }
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-08-17", signo: "-" }
+      - { fecha: "2026-07-10", signo: "-" }
+      - { fecha: "2026-08-18", signo: "-" }
+  - persona: "TOÑO ABENGOECHEA"
+    lista:
+      - { fecha: "2026-07-31", signo: "-" }
+      - { fecha: "2026-07-30", signo: "-" }
+      - { fecha: "2026-07-29", signo: "-" }
+      - { fecha: "2026-07-28", signo: "+" }
+      - { fecha: "2026-09-01", signo: "-" }
+      - { fecha: "2026-07-19", signo: "-" }
+      - { fecha: "2026-09-20", signo: "+" }
+      - { fecha: "2026-07-09", signo: "+" }
+      - { fecha: "2026-09-03", signo: "+" }
+      - { fecha: "2026-07-18", signo: "-" }
+  - persona: "A7"
+    lista:
+      - { fecha: "2026-07-10", signo: "-" }
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-07-24", signo: "-" }
+      - { fecha: "2026-08-12", signo: "-" }
+      - { fecha: "2026-08-28", signo: "-" }
+      - { fecha: "2026-08-29", signo: "-" }
+      - { fecha: "2026-08-30", signo: "-" }
+      - { fecha: "2026-09-19", signo: "-" }
+      - { fecha: "2026-09-20", signo: "-" }
+  - persona: "A5"
+    lista:
+      - { fecha: "2026-08-12", signo: "-" }
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-07-05", signo: "-" }
+      - { fecha: "2026-07-24", signo: "-" }
+      - { fecha: "2026-08-28", signo: "-" }
+      - { fecha: "2026-08-29", signo: "-" }
+      - { fecha: "2026-08-30", signo: "-" }
+      - { fecha: "2026-09-18", signo: "-" }
+      - { fecha: "2026-09-19", signo: "-" }
+      - { fecha: "2026-09-20", signo: "-" }
+  - persona: "A6"
+    lista:
+      - { fecha: "2026-08-02", signo: "+" }
+      - { fecha: "2026-08-05", signo: "+" }
+      - { fecha: "2026-08-08", signo: "-" }
+      - { fecha: "2026-08-09", signo: "-" }
+      - { fecha: "2026-08-23", signo: "-" }
+      - { fecha: "2026-07-10", signo: "-" }
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-07-05", signo: "-" }
+  - persona: "AITOR GARCIA NAVARRO"
+    lista:
+      - { fecha: "2026-07-24", signo: "-" }
+      - { fecha: "2026-07-25", signo: "-" }
+      - { fecha: "2026-07-26", signo: "-" }
+      - { fecha: "2026-08-09", signo: "+" }
+      - { fecha: "2026-08-12", signo: "+" }
+      - { fecha: "2026-07-23", signo: "+" }
+      - { fecha: "2026-08-23", signo: "+" }
+      - { fecha: "2026-08-15", signo: "-" }
+      - { fecha: "2026-08-16", signo: "-" }
+      - { fecha: "2026-08-31", signo: "-" }
+  - persona: "A4"
+    lista:
+      - { fecha: "2026-07-24", signo: "-" }
+      - { fecha: "2026-07-25", signo: "-" }
+      - { fecha: "2026-07-26", signo: "-" }
+      - { fecha: "2026-07-03", signo: "-" }
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-07-05", signo: "-" }
+      - { fecha: "2026-08-14", signo: "-" }
+      - { fecha: "2026-08-15", signo: "-" }
+      - { fecha: "2026-08-16", signo: "-" }
+      - { fecha: "2026-08-06", signo: "+" }
+  - persona: "PAULA PEREZ"
+    lista:
+      - { fecha: "2026-07-18", signo: "-" }
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-07-29", signo: "-" }
+      - { fecha: "2026-07-11", signo: "-" }
+      - { fecha: "2026-07-12", signo: "-" }
+      - { fecha: "2026-07-10", signo: "-" }
+      - { fecha: "2026-09-01", signo: "-" }
+      - { fecha: "2026-09-11", signo: "-" }
+      - { fecha: "2026-09-12", signo: "-" }
+      - { fecha: "2026-09-13", signo: "-" }
+  - persona: "OSCAR DIAZ"
+    lista:
+      - { fecha: "2026-08-01", signo: "-" }
+      - { fecha: "2026-08-08", signo: "-" }
+      - { fecha: "2026-08-02", signo: "-" }
+      - { fecha: "2026-08-09", signo: "-" }
+  - persona: "VALENTIN ARANA"
+    lista:
+      - { fecha: "2026-07-07", signo: "-" }
+      - { fecha: "2026-07-08", signo: "-" }
+      - { fecha: "2026-08-01", signo: "-" }
+      - { fecha: "2026-07-16", signo: "-" }
+      - { fecha: "2026-08-02", signo: "-" }
+      - { fecha: "2026-07-27", signo: "+" }
+      - { fecha: "2026-07-21", signo: "+" }
+      - { fecha: "2026-08-09", signo: "+" }
+      - { fecha: "2026-08-12", signo: "+" }
+  - persona: "GUIDO MAZZINARI"
+    lista:
+      - { fecha: "2026-08-16", signo: "-" }
+  - persona: "SANDRA VERDEGUER"
+    lista:
+      - { fecha: "2026-07-01", signo: "-" }
+      - { fecha: "2026-07-07", signo: "-" }
+      - { fecha: "2026-07-15", signo: "-" }
+      - { fecha: "2026-08-01", signo: "-" }
+      - { fecha: "2026-08-02", signo: "-" }
+      - { fecha: "2026-08-14", signo: "-" }
+      - { fecha: "2026-09-06", signo: "-" }
+      - { fecha: "2026-09-07", signo: "-" }
+      - { fecha: "2026-09-18", signo: "-" }
+      - { fecha: "2026-09-23", signo: "-" }
+  - persona: "ENRIQUE MADRID"
+    lista:
+      - { fecha: "2026-07-31", signo: "-" }
+      - { fecha: "2026-08-01", signo: "-" }
+      - { fecha: "2026-08-02", signo: "-" }
+      - { fecha: "2026-08-13", signo: "+" }
+  - persona: "PEDRO JOSE MARTINEZ"
+    lista:
+      - { fecha: "2026-07-02", signo: "+" }
+      - { fecha: "2026-07-04", signo: "-" }
+      - { fecha: "2026-07-05", signo: "-" }
+      - { fecha: "2026-08-29", signo: "-" }
+      - { fecha: "2026-08-30", signo: "-" }
+      - { fecha: "2026-08-27", signo: "+" }
+      - { fecha: "2026-07-12", signo: "+" }
+      - { fecha: "2026-07-18", signo: "+" }
+      - { fecha: "2026-08-16", signo: "+" }
+      - { fecha: "2026-08-22", signo: "+" }

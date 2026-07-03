@@ -1,0 +1,138 @@
+# Configuración del solver
+# Ventana de planificación (inclusive)
+window:
+  start: "2026-07-01"
+  end:   "2026-09-30"
+
+# Cobertura diaria obligatoria
+personas_por_dia: 5
+
+# Gap mínimo entre dos guardias de la misma persona (en días)
+# 1 = si hace guardia el día D, no puede el D+1 (puede el D+2)
+gap_minimo: 1
+
+# Estrategia de optimización
+# - "lexicografico": minimiza spread de FdS, luego festivos, luego total
+# - "weighted":      suma ponderada (usar 'pesos' abajo)
+estrategia: "lexicografico"
+
+pesos:
+  spread_fds:       1000   # diferencia max-min de fines de semana por persona
+  spread_festivos:   100   # diferencia max-min de festivos por persona
+  spread_total:        1   # diferencia max-min de total guardias por persona
+
+# Tiempo máximo del solver (segundos)
+solver_time_limit_s: 300
+
+# Semilla para reproducibilidad
+random_seed: 42
+
+# Nuevos integrantes fuera del Excel (pool 45 = 42 Excel + los de aquí)
+# Poner null para desactivar y usar solo los 42 del Excel.
+nuevos_integrantes_yaml: "nuevos-integrantes.yaml"
+
+# Preferencias soft de bienestar de fin de semana (solo usa solve_v2.py)
+# La v1 (solve.py) ignora este bloque completamente.
+# Poner todos en false reproduce el cuadrante exacto de la v1.
+preferencias_soft:
+  libranza_no_perdida_pre_vac: true      # D+1 hard universal + fds previo entero si V=Lun/Dom
+  concentrar_findes: true                # B1 — maximizar findes enteros libres (V-S-D)
+  evitar_findes_consecutivos: true       # B2 — penalizar encadenar findes consecutivos con guardia
+  finde_libre_post_vacaciones: true      # F2 — finde libre (DURA) tras vacación que acaba en viernes
+  libranza_diferida_viernes: true        # guardia domingo ⟹ viernes (D+5) libre — dura condicional
+  vispera_libre_16ago: true              # vacación que empieza 16-ago ⟹ 15-ago libre — dura, 2026
+  equilibrar_viernes: true               # Pass 3.7: minimizar spread de viernes por persona (revertible)
+  equilibrar_sabados: true               # Pass 3.5: minimizar spread de sábados por persona (revertible)
+  equilibrar_domingos: true              # Pass 3.6: minimizar spread de domingos por persona (revertible)
+  pesos:
+    concentrar_findes: 3
+    evitar_findes_consecutivos: 1
+
+# Preferencias individuales (v2.1) — cupo duro por persona
+# N_seguro calculado: slack mínimo=20 en el día más apretado (16-ago, 25 disponibles).
+# Con pool=45 y N=5, P95 de forbids duros por día ≈ 5.5 — margen de 14.5.
+# Daniel aprobó N=5 / cupo_max=10 en sesión 3 (2026-05-21).
+# Índice de dureza (auditoría ex-post, no afecta al solver)
+# Poner false para silenciar la sección del reporte.
+report_hardness: true
+
+preferencias_individuales:
+  activas: true
+  preferencias_yaml: "preferencias.yaml"
+  cupo_duro: 5          # primeros 5 de la lista son duros (forbid/pin) — N seguro aprobado
+  cupo_max: 10          # máximo 10 entradas por persona (5 duros + 5 blandas); el parser trunca el resto
+
+# M1 — nivel 2.5 lexicográfico (entre festivos y spread_total).
+# Añade restricción dura: max(total_guardias[i]) - min(total_guardias[j]) ≤ max_spread
+# para todas las personas con disponibilidad > min_disp días y factor_carga = 1.0.
+# Si la restricción hace el problema infactible, se ignora con advertencia.
+# Decisión 2026-05-25: borrador final = M1 enabled (Rebeca sube 7→10,
+# Enrique/Johnny/Zaira bajan 10→9). Cuadrante en output-v2/cuadrante-2026-05-25.xlsx.
+m1_spread_absoluto:
+  enabled: true
+  max_spread: 2         # spread máximo permitido entre personas de alta disponibilidad
+  min_disp: 50          # umbral de días disponibles para ser incluido en M1
+
+# Pass 4.5 — minimizar densidad máxima de guardias en ventana deslizante de 7 días.
+# Objetivo: min max_i(max_ventana sum(x[i,j..j+6])) tras fijar passes 1-4.
+# Si infactible con el cap derivado, el pass se salta con advertencia (reversible).
+# Poner enabled: false para desactivar completamente.
+minimizar_densidad_7d:
+  enabled: true
+
+# Pass 6.5 — cobertura mínima en período temprano (primera quincena de julio).
+# Objetivo: minimizar el número de personas disponibles con 0 guardias en el período.
+# Se ejecuta DESPUÉS de fijar preferencias (obj5 + spread_insat), ANTES del gap.
+# Personas 100% bloqueadas en el período (vacaciones, fecha_inicio posterior) no cuentan.
+# Si infactible, el pass se salta con advertencia (reversible).
+cobertura_periodo_temprano:
+  enabled: true
+  start: "2026-07-01"
+  end: "2026-07-15"
+
+# Cap global de guardias: límite máximo para todas las personas NO listadas en total_target.
+# Poner null para desactivar. Con 10: ningún adjunto/nuevo excede 10 guardias salvo los
+# especificados explícitamente en total_target (A1/A3-A7=11, EVA ROMERO=8).
+cap_global_guardias: 10
+
+# Cap mensual global: límite máximo de guardias en un solo mes (jul/ago/sep) para TODAS las
+# personas. Evita concentración cuando alguien tiene vacaciones un mes entero.
+# Viabilidad verificada: Jul(40p×6=240≥155), Ago(32p×6=192≥155), Sep(37p×6=222≥150).
+# Poner null para desactivar.
+cap_global_mes: 6
+
+# Pass 6.5 — equidad intra-mensual por persona (entre meses jul/ago/sep).
+# Minimiza excess = max(0, spread_mensual_por_persona - tolerancia).
+# Solo personas con ≥2 meses con ≥15 días disponibles contribuyen al objetivo.
+# Posición lex: tras spread_insat (nivel 6) y antes de cobertura_periodo_temprano.
+equidad_intra_mensual:
+  enabled: true
+  tolerancia: 2                           # spread mensual permitido sin penalización
+  min_dias_disponibles_mes: 15            # umbral para considerar mes "disponible"
+
+# Pass 4.6 — minimizar ventanas de W días sin guardia para personas disponibles.
+# Objetivo: min sum_{persona,ventana} viol(persona,ventana) donde
+#   viol=1 si la persona tiene ≥1 día disponible en la ventana y 0 guardias asignadas.
+# Evita que alguien esté semanas sin guardia aunque esté disponible (p.ej. primera quincena julio).
+# ventana_dias: tamaño de la ventana (default 21 días ≈ 3 semanas).
+# Si infactible, el pass se salta con advertencia (reversible).
+minimizar_gap_21d:
+  enabled: true
+  ventana_dias: 21
+
+# Regla dura: personas con total_target == total hacen exactamente count guardias en mes.
+# Daniel 2026-05-30: aspirantes con carga completa 11 → 6 en agosto, espaciadas.
+# Feasibility verificada: los 9 "11-people" tienen 31/31 días disponibles en agosto.
+mes_target_por_total:
+  enabled: true
+  total: 11
+  mes: 8
+  count: 6
+
+# Espaciado por-persona: gap mínimo (días) entre guardias, con excepción opcional
+# para el par viernes-domingo del mismo fin de semana.
+# Daniel 2026-05-30: JAVIER TEVAR solo jul+ago (62 días) → 8 guardias muy espaciadas.
+espaciado_personalizado:
+  - persona: "JAVIER TEVAR"
+    min_gap_dias: 7
+    excepcion_viernes_domingo: true

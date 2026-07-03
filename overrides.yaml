@@ -1,0 +1,169 @@
+# Overrides manuales para iterar el cuadrante.
+# El solver respeta estos como restricciones duras adicionales.
+#
+# Uso:
+#   pin:     forzar guardia(persona, fecha) = 1
+#   forbid:  forzar guardia(persona, fecha) = 0
+#   notes:   texto libre para auditar cambios (no afecta al solver)
+#
+# El campo 'persona' debe coincidir con el string canónico devuelto por
+# parse_excel.py (NOMBRE APELLIDO en mayúsculas, sin dobles espacios).
+
+pin:
+  # Cambios coordinadora 2026-05-28
+  - { persona: "OSCAR DIAZ",        fecha: "2026-07-14" }  # mueve del 15 al 14
+  - { persona: "MARISOL ECHEVERRI", fecha: "2026-07-04" }  # cubre a ALEJANDRO MADRID
+  - { persona: "A4",                fecha: "2026-07-15" }  # cubre a ALEJANDRO MADRID
+  - { persona: "BEATRIZ CASTELL",   fecha: "2026-07-22" }  # cubre a A4 (que pasa al 15)
+  # Swap quirúrgico Sandra↔Maria 2026-05-29
+  - { persona: "MARIA FERNANDEZ", fecha: "2026-08-03" }  # swap: Maria entra (Sandra sale)
+  # Ajustes Daniel/coordinadora 2026-05-29
+  - { persona: "OSCAR DIAZ",     fecha: "2026-08-07" }   # req1: viernes de agosto para Óscar
+  - { persona: "A9 JORGE",       fecha: "2026-08-12" }   # req2: Jorge entra (Óscar sale)
+  - { persona: "A8",             fecha: "2026-08-24" }   # req3: Jaime entra (Eva Romero sale)
+  - { persona: "A7",             fecha: "2026-08-31" }   # req4: María Blesa entra (Eva Romero sale)
+  - { persona: "EVA ROMERO",     fecha: "2026-09-08" }   # req5: Eva entra (Mª Blesa sale)
+  - { persona: "EVA ROMERO",     fecha: "2026-09-22" }   # req6: Eva entra (Valentín sale)
+  - { persona: "VALENTIN ARANA", fecha: "2026-07-04" }   # req7: Valentín toma día de Elena (04-jul)
+forbid:
+  - { persona: "AITOR GARCIA NAVARRO", fecha: "2026-07-01" }
+  - { persona: "PEDRO JOSE MARTINEZ",  fecha: "2026-07-01" }
+  - { persona: "VERONICA PLANELLES",   fecha: "2026-07-01" }
+  - { persona: "GUIDO MAZZINARI",      fecha: "2026-07-01" }
+  - { persona: "ELENA DIAZ",           fecha: "2026-07-01" }
+  # Cambios coordinadora 2026-05-28
+  - { persona: "OSCAR DIAZ",        fecha: "2026-07-15" }  # estaba el 15, pasa al 14
+  - { persona: "ALEJANDRO MADRID",  fecha: "2026-07-04" }  # ausente, cubre MARISOL
+  - { persona: "ALEJANDRO MADRID",  fecha: "2026-07-15" }  # ausente, cubre A4
+  - { persona: "A4",                fecha: "2026-07-22" }  # pasa al 15, cubre BEATRIZ CASTELL
+  - { persona: "ALEJANDRO MADRID",     fecha: "2026-08-29" }  # pref blanda "-" incumplida con cap ago=3
+  - { persona: "ALEJANDRO MADRID",     fecha: "2026-08-16" }
+  - { persona: "ALEJANDRO MADRID",     fecha: "2026-08-17" }
+  - { persona: "ALEJANDRO MADRID",     fecha: "2026-09-04" }
+  - { persona: "SANDRA VERDEGUER", fecha: "2026-08-03" }  # swap: Sandra sale (→ Maria)
+  - { persona: "EVA ALVAREZ",      fecha: "2026-08-05" }  # Eva mayor: quitar guardia 05-ago
+  # Ajustes Daniel/coordinadora 2026-05-29
+  - { persona: "OSCAR DIAZ",     fecha: "2026-08-12" }   # req2: Óscar sale (→ Jorge)
+  - { persona: "EVA ROMERO",     fecha: "2026-08-24" }   # req3: Eva sale (→ Jaime/A8)
+  - { persona: "EVA ROMERO",     fecha: "2026-08-31" }   # req4: Eva sale (→ A7)
+  - { persona: "A7",             fecha: "2026-09-08" }   # req5: Mª Blesa sale (→ Eva)
+  - { persona: "VALENTIN ARANA", fecha: "2026-09-22" }   # req6: Valentín sale (→ Eva)
+  - { persona: "ELENA DIAZ",     fecha: "2026-07-04" }   # req7: Elena sale (→ Valentín)
+  # MARGARITA REVELO: petición voluntaria — mover toda la carga del 15-31 jul
+  # a sus otros periodos disponibles. Acepta más densidad a cambio.
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-15" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-16" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-17" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-18" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-19" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-20" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-21" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-22" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-23" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-24" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-25" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-26" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-27" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-28" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-29" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-30" }
+  - { persona: "MARGARITA REVELO",     fecha: "2026-07-31" }
+
+caps_mensuales:
+  - { persona: "ELENA DIAZ",        mes: 7, max: 4 }
+  # ALEJANDRO MADRID: exento hasta 17-ago → solo 43 días disponibles (Aug-18 a Sep-30).
+  # Cap proporcional para igualar ratio_carga ~0.164: 14d×0.164≈2.3 + 29d×0.164≈4.8 → 7 total.
+  - { persona: "ALEJANDRO MADRID",  mes: 8, max: 3 }
+  - { persona: "ALEJANDRO MADRID",  mes: 9, max: 4 }
+  # OSCAR DIAZ: vacaciones 16-31 ago → solo disponible 1-15 ago. Cap ago=1 equiv. a primera quincena=1.
+  - { persona: "OSCAR DIAZ",        mes: 8, max: 1 }
+  # EVA ALVAREZ: cap agosto≤3 (persona mayor, decisión Daniel 2026-05-29). Forbid 05-ago aplicado.
+  - { persona: "EVA ALVAREZ",        mes: 8, max: 3 }
+  # EVA ROMERO: evitar amontonar en julio; vacaciones 27-jul→23-ago dejan ago muy limitado.
+  # Con total=7 y jul≤3 y ago≤2, reparto objetivo ~2 jul / 2 ago / 3 sep.
+  - { persona: "EVA ROMERO",        mes: 7, max: 3 }
+  - { persona: "EVA ROMERO",        mes: 8, max: 2 }
+
+# Reemplazo COMPLETO de Person.vacaciones para personas listadas
+# (no añade ni resta puntualmente: sustituye toda la lista). Lista vacía
+# de 'vacaciones' → la persona pierde TODAS sus vacaciones.
+# Aplicado ANTES de construir el modelo CP-SAT (en parse_pool); por eso
+# permite REDUCIR vacaciones, cosa que pin/forbid no puede hacer.
+vacaciones_override:
+  # RAQUEL SANCHIS: vac#2 en Excel era 2026-09-16→2026-09-30, pero en realidad es octubre
+  # (fuera de ventana). Se elimina; solo queda vac#1 = 2026-07-16→2026-07-31.
+  - persona: "RAQUEL SANCHIS"
+    vacaciones:
+      - { start: "2026-07-16", end: "2026-07-31" }
+
+  # ALEJANDRO MADRID: exento de guardias hasta el 17-ago (comunicado coordinadora 2026-05-28).
+  # Su vacation real del Excel es Jul-16→Aug-15; la ampliamos a Jul-01→Aug-17 para cubrir
+  # Jul-1 a Jul-15 (que no eran vacación) y Aug-16/17 (que ya estaban como forbid).
+  # Los forbids de Jul-4, Jul-15, Aug-16, Aug-17 quedan como auditoría pero son redundantes.
+  - persona: "ALEJANDRO MADRID"
+    vacaciones:
+      - { start: "2026-07-01", end: "2026-08-17" }
+
+total_target:
+  # EVA ROMERO: baja de 8 a 7 (decisión Daniel 2026-05-29).
+  - { persona: "EVA ROMERO", total: 7 }
+  # A8 JAIME AZANZA y A9 JORGE: carga completa 11 (igual que A1/A3-A7). 2026-05-29.
+  - { persona: "A8",       total: 11 }
+  - { persona: "A9 JORGE", total: 11 }
+  # A1/A3-A7: aspirantes suben a 11 guardias (coordinadora 2026-05-28).
+  - { persona: "A1", total: 11 }
+  - { persona: "A3", total: 11 }
+  - { persona: "A4", total: 11 }
+  - { persona: "A5", total: 11 }
+  - { persona: "A6", total: 11 }
+  - { persona: "A7", total: 11 }
+  # SANDRA VERDEGUER: baja a 9 tras swap con Maria Fernandez (2026-05-29).
+  - { persona: "SANDRA VERDEGUER", total: 9 }
+  # ELENA DIAZ: reducción a 4 guardias (decisión Daniel 2026-05-29). Solo disponible en julio.
+  - { persona: "ELENA DIAZ",       total: 4 }
+  # A2 CELIA JULIA ROMERO: carga completa 11 (como el resto de aspirantes). 2026-05-30.
+  - { persona: "A2",              total: 11 }
+  # Suelo prioritario 9 guardias (2026-05-28): 4 personas que el solver dejaba en 8-9 o por
+  # solicitud explícita. Pineadas a 9 exacto; el resto llega a 10 de forma natural (promedio 9.9).
+  # Excluidos con límite implícito: ELENA DIAZ (máx=5), ALEJANDRO MADRID (caps→7),
+  # NATALIA/TOÑO/OSCAR (factor_carga=0.6667), EVA ROMERO (total_target=8).
+  - { persona: "JAVIER TEVAR",       total: 8 }
+  - { persona: "CLARA CAMPILLO",     total: 9 }
+  - { persona: "VERONICA PLANELLES", total: 9 }
+  - { persona: "EVA ALVAREZ",        total: 9 }
+  # MARISOL ECHEVERRI: ratio carga 0.182 (outlier) → baja a 9 para igualar media 0.164.
+  # Causa estructural: agosto bloqueado entero (vac) → 55 días disponibles vs 61 de media.
+  - { persona: "MARISOL ECHEVERRI",  total: 9 }
+  # CRISTINA CALVO: solver la dejaba en 9 (aritmética); sube a 10 para compensar el swap con Marisol.
+  - { persona: "CRISTINA CALVO",     total: 10 }
+
+notes:
+  - "Saliente del 30-jun-2026 (fuera de ventana): AITOR GARCIA NAVARRO, PEDRO JOSE MARTINEZ, VERONICA PLANELLES, GUIDO MAZZINARI y ELENA DIAZ hicieron guardia el 30-jun; no pueden el 1-jul. Pedido por Daniel 2026-05-22."
+  - "Hard cap ELENA DIAZ julio: máximo 5 guardias (decisión coordinadora 2026-05-25). Solo tiene 31 días disponibles (vacaciones ago-sep)."
+  - "ALEJANDRO MADRID: forbid 16 y 17 ago (días comprometidos comunicados 2026-05-25)."
+  - "ALEJANDRO MADRID: forbid 04-sep — preferencia blanda incumplida; solver confirmó feasible sin degradar ningún spread (2026-05-26)."
+  - "ENRIQUE MADRID: tanteo forbid 11-ago descartado 2026-05-25 — aliviaba densidad 4→3 en Enrique pero subía a densidad 4 a 4 personas (Sandra, Guido, Rebeca, Beatriz) que antes no tenían pico. Agregadamente peor."
+  - "MARGARITA REVELO: forbid 15-31 jul (17 días) — petición voluntaria suya 2026-05-25 para concentrar sus guardias fuera de ese rango. Acepta más densidad. Aplicar solo si no rompe spreads agregados."
+  - "VALENTIN ARANA: tanteo vacaciones_override 16-ago→6-sep (22 días vs 31 del Excel) probado 2026-05-26 y descartado por Daniel: spread_total subía 4→6 y densidad_max 3→4, sin compensación agregada. Override revertido; cuadrante mantiene los 31 días del Excel."
+  - "Cambios coordinadora 2026-05-28 (5 intercambios): (1) OSCAR DIAZ pasa del 15-jul al 14-jul; Zaira MONZÓ o Pedro Canales cede su puesto en el 14 (coordinadora flexible). (2) ALEJANDRO MADRID ausente 4-jul → MARISOL ECHEVERRI cubre. (3) ALEJANDRO MADRID ausente 15-jul → A4 ALICIA DIAZ cubre. (4) A4 libera el 22-jul → BEATRIZ CASTELL cubre."
+  - "OSCAR DIAZ pins 7+9-ago descartados 2026-05-28: Oscar tiene 4 prefs duras contra todos los fines de semana de agosto (Aug 1, 2, 8, 9). Pin Dom 9-ago colisionaba con su pref dura, generando INFEASIBLE. Daniel decidió dejar al solver libre para agosto."
+  - "RAQUEL SANCHIS vacaciones_override: vac#2 en Excel era sep-16→sep-30 (error); en realidad vacaciones en octubre (fuera de ventana). Se elimina; solo se mantiene vac#1 jul-16→jul-31."
+  - "total_target 2026-05-28: EVA ROMERO→8 (libera ~2 guardias); A1/A3-A7→11 cada uno (suben 1). Las 2 guardias de Eva redistribuye solver a Toño o Natalia sin pin."
+  - "cap_global_mes=6 en config.yaml (2026-05-28): restricción dura ≤6 guardias/mes para todas las personas. Evita concentración por vacaciones mes-entero. Viabilidad: Jul(240≥155), Ago(192≥155), Sep(222≥150)."
+  - "Suelo prioritario 9 guardias (2026-05-28): total_target=9 para JAVIER TEVAR, CLARA CAMPILLO, VERONICA PLANELLES, EVA ALVAREZ. Sustituye intento previo de suelo=10 (que desplazaba a Valentín/Marisol/Rocío). Resto de adjuntos sin cap implícito llega a 10 de forma natural (avg=9.9). Exclusiones: ELENA DIAZ(5), ALEJANDRO(7), NATALIA/TOÑO/OSCAR(factor 0.6667), EVA ROMERO(8)."
+  - "Swap Marisol↔Cristina (2026-05-28): MARISOL ECHEVERRI baja a 9 (ratio carga 0.182→0.164, agosto bloqueado). CRISTINA CALVO sube a 10 (compensación aritmética). Swap neutro para el pool."
+  - "OSCAR DIAZ cap ago=1 (2026-05-28): solo disponible 1-15 ago (vac 16-31). Cap mes equivale a cap primera quincena=1."
+  - "Ajustes Daniel/coordinadora 2026-05-29 req1: OSCAR DIAZ pin 07-ago (viernes de agosto pedido por Daniel; 21 y 28-ago en vacaciones)."
+  - "Ajustes Daniel/coordinadora 2026-05-29 req2: swap OSCAR DIAZ(−12-ago) ↔ A9 JORGE(+12-ago). Óscar sale del 12-ago; Jorge entra."
+  - "Ajustes Daniel/coordinadora 2026-05-29 req3: swap EVA ROMERO(−24-ago) ↔ A8 JAIME AZANZA(+24-ago). Eva sale; Jaime entra."
+  - "Ajustes Daniel/coordinadora 2026-05-29 req4: swap EVA ROMERO(−31-ago) ↔ A7 MARÍA BLESA(+31-ago). Eva sale; Mª Blesa entra."
+  - "Ajustes Daniel/coordinadora 2026-05-29 req5: swap A7(−8-sep) ↔ EVA ROMERO(+8-sep). Mª Blesa sale; Eva entra."
+  - "Ajustes Daniel/coordinadora 2026-05-29 req6: swap VALENTIN ARANA(−22-sep) ↔ EVA ROMERO(+22-sep). Valentín sale; Eva entra."
+  - "Ajustes Daniel/coordinadora 2026-05-29 req7: swap ELENA DIAZ(−04-jul) ↔ VALENTIN ARANA(+04-jul). Elena cede; Valentín toma guardia temprana. Valentín vetó 7-8 jul (pref dura); 04-jul es el único día de Elena en principios de julio compatible con él."
+  - "total_target 2026-05-29: EVA ROMERO baja de 8 a 7 (decisión Daniel). A8 JAIME AZANZA sube a 11 (carga completa). A9 JORGE sube a 11 (carga completa). A8 y A9 auto-exentos de cap_global_guardias=10."
+  - "caps_mensuales EVA ROMERO jul≤3 (2026-05-29): vacaciones 27-jul→23-ago dejan ago muy limitado; cap orienta reparto ~3/2/2."
+  - "Swap quirúrgico Sandra↔Maria 2026-05-29: pin MARIA FERNANDEZ + forbid SANDRA VERDEGUER en 03-ago. total_target=9 para Sandra. Sandra 10→9, Maria 9→10."
+  - "ELENA DIAZ: reducción de 5 a 4 guardias en julio (decisión Daniel 2026-05-29). total_target=4 + cap jul≤4. Guardia liberada va a personas con 2 guardias en julio (solver las redistribuye por equidad)."
+  - "A2 CELIA JULIA ROMERO: sube a carga completa 11 guardias (como el resto de aspirantes A1/A3-A8/A9). Decisión Daniel 2026-05-30. Display corregido CELI→CELIA en display_names.yaml."
+  - "JAVIER TEVAR: baja de 9 a 8 exacto (decisión Daniel 2026-05-30). Además, espaciado mínimo 7 días entre guardias (excepto par viernes-domingo del mismo finde). Solo disponible jul+ago (62 días). Feasibility: 7 huecos × 7 = 49 ≤ 61 días de span. Config en config.yaml[espaciado_personalizado]."
+  - "Regla dura mes_target_por_total (2026-05-30): toda persona con total_target==11 hace exactamente 6 guardias en agosto. Los 9 'once-people' (A1/A2/A3/A4/A5/A6/A7/A8/A9 JORGE) tienen 31/31 días disponibles en agosto. Configurado en config.yaml[mes_target_por_total]."

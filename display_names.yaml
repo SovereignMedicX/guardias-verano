@@ -1,0 +1,25 @@
+# Mapa de nombres internos → nombre real para presentación.
+#
+# El Excel canónico (input/) usa códigos A1-A8 como placeholders para
+# aspirantes/MIR. El solver, los tests, overrides.yaml y preferencias.yaml
+# trabajan con esos códigos. Esta capa SOLO se aplica al renderizar el
+# cuadrante, el CSV y los reportes — los IDs internos no cambian.
+#
+# Mantenimiento:
+#   - Añadir/quitar entradas según se conozcan los nombres reales.
+#   - Las claves son sensibles (mayúsculas y exactamente como el ID interno).
+#   - Si una clave no existe aquí, el render usa el ID interno tal cual.
+#
+# Origen: aliases.yaml (mapeo inverso del formulario de preferencias).
+
+display_names:
+  A1: "MIKI VARGAS"
+  A2: "CELIA JULIA ROMERO"
+  A3: "JUAN FRANCISCO TIRADOS"
+  A4: "ALICIA DÍAZ"
+  A5: "JOHNNY FERNÁNDEZ"
+  A6: "ADRIÁN HERNÁNDEZ"
+  A7: "MARÍA BLESA"
+  A8: "JAIME AZANZA"
+  A9 JORGE: "A9 JORGE RAMÓN"
+  A10 LAURA: "A10 LAURA MERINO"

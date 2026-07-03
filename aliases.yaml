@@ -1,0 +1,25 @@
+# Mapa alias → nombre canónico del pool (MAYÚSCULAS, sin dobles espacios).
+# Usado por parse_preferencias para resolver nombres del formulario que no
+# coinciden exactamente con el pool (placeholders A1-A7, variantes de nombre).
+#
+# Formato:
+#   "Nombre tal como aparece en Forms": "NOMBRE CANÓNICO EN POOL"
+#
+# Las claves son insensibles a mayúsculas/minúsculas y acentos.
+
+# Placeholders A1-A7 (formulario usa nombre real, pool usa código)
+"MIKI VARGAS": "A1"
+"Celi Julia Romero": "A2"
+"Celia Julia Romero": "A2"
+"JUAN FRANCISCO TIRADOS": "A3"
+"ALICIA DÍAZ": "A4"
+"JOHNNY FERNÁNDEZ": "A5"
+"ADRIÁN HERNÁNDEZ": "A6"
+"María Blesa": "A7"
+
+# Variantes de nombre completo → nombre canónico del pool
+"Toni Gomez": "ANTONIO GOMEZ CAMPINS"
+"Eva Maria Alvarez": "EVA ALVAREZ"
+"Pedro Manuel Canales": "PEDRO CANALES"
+"Beatriz Castel González": "BEATRIZ CASTELL"
+"ANTONIO ABENGOCHEA": "TOÑO ABENGOECHEA"

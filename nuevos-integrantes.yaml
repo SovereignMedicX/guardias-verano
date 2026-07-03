@@ -1,0 +1,64 @@
+# Altas de integrantes fuera del Excel canónico.
+# El Excel (input/) es inmutable — los nuevos entran aquí.
+# El parser fusiona estos con los 42 del Excel → pool de 45.
+#
+# factor_carga: 0.6667 (~2/3) = cuota reducida (~7 guardias en lugar de ~10.5)
+# fecha_inicio: primera fecha disponible en ventana (ISO 8601)
+# vacaciones: lista de rangos [start, end] (inclusive, ISO 8601)
+# dias_comprometidos: días sueltos no disponibles (ISO 8601)
+#
+# INSTRUCCIÓN: rellenar nombre/apellido/vacaciones antes de correr el solver.
+# Los nombres deben ir en MAYÚSCULAS (igual que el Excel).
+
+integrantes:
+  - nombre: "NATALIA"
+    apellido: "GARCIA"
+    factor_carga: 0.6667
+    fecha_inicio: "2026-07-01"
+    vacaciones:
+      - {start: "2026-08-01", end: "2026-08-31"}
+    dias_comprometidos: []
+
+  - nombre: "TOÑO"
+    apellido: "ABENGOECHEA"
+    factor_carga: 0.6667
+    fecha_inicio: "2026-07-01"
+    vacaciones:
+      - {start: "2026-08-01", end: "2026-08-31"}
+    dias_comprometidos: []
+
+  - nombre: "OSCAR"
+    apellido: "DIAZ"
+    factor_carga: 0.6667
+    fecha_inicio: "2026-07-01"
+    vacaciones:
+      - {start: "2026-07-16", end: "2026-07-31"}
+      - {start: "2026-08-16", end: "2026-08-31"}
+    dias_comprometidos: []
+
+  - nombre: "RUTH"
+    apellido: "ROBLEDO"
+    tipo: "adjunto"
+    factor_carga: 1.0
+    fecha_inicio: "2026-07-01"
+    vacaciones:
+      - {start: "2026-08-01", end: "2026-08-31"}
+    dias_comprometidos: []
+
+  - nombre: "BEATRIZ"
+    apellido: "CASTELL"
+    tipo: "adjunto"
+    factor_carga: 1.0
+    fecha_inicio: "2026-07-01"
+    vacaciones:
+      - {start: "2026-08-16", end: "2026-09-15"}
+    dias_comprometidos: []
+
+  - nombre: "EVA"
+    apellido: "ROMERO"
+    tipo: "adjunto"
+    factor_carga: 1.0
+    fecha_inicio: "2026-07-01"
+    vacaciones:
+      - {start: "2026-07-27", end: "2026-08-23"}
+    dias_comprometidos: []
